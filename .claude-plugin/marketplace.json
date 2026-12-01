@@ -1,0 +1,13 @@
+{
+  "name": "api-documentation-analyzer",
+  "owner": {
+    "name": "David de la Horra"
+  },
+  "plugins": [
+    {
+      "name": "api-documentation-analyzer",
+      "source": "./",
+      "description": "Coaches you through an API integration: blockers, design impacts, decisions, partner questions and a flow diagram, from OpenAPI, WSDL or PDF documentation."
+    }
+  ]
+}
