@@ -1,0 +1,10 @@
+{
+  "name": "api-documentation-analyzer",
+  "version": "1.0.0",
+  "description": "Coaches you through an API integration: reads OpenAPI, WSDL or PDF documentation against your business request and finds blockers, design impacts, decisions and questions for the partner, with a flow diagram. Coach, Analyze and Quick scan modes.",
+  "author": {
+    "name": "David de la Horra"
+  },
+  "license": "CC-BY-4.0",
+  "keywords": ["api", "integration", "product-management", "openapi", "swagger", "wsdl", "documentation"]
+}
