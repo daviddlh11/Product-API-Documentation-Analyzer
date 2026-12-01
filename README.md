@@ -23,13 +23,13 @@ The analyzer is one file, [`skills/api-documentation-analyzer/SKILL.md`](skills/
 **As a plugin (Claude Code):** run this in Claude Code (version 2.1.275 or later):
 
 ```
-/plugin install api-documentation-analyzer --marketplace daviddlh11/api-documentation-analyzer
+/plugin install api-documentation-analyzer --marketplace daviddlh11/Product-API-Documentation-Analyzer
 ```
 
 On older versions, add the marketplace first, then install:
 
 ```
-/plugin marketplace add daviddlh11/api-documentation-analyzer
+/plugin marketplace add daviddlh11/Product-API-Documentation-Analyzer
 /plugin install api-documentation-analyzer@api-documentation-analyzer
 ```
 
