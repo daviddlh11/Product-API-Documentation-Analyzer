@@ -80,7 +80,7 @@ Generated on two public demo APIs, with fictional businesses:
 
 | Mode | Example |
 |---|---|
-| Coach | [Petstore conversation](examples/petstore-coach-conversation.md): the first two turns, including a business case that gets challenged |
+| Coach | [Petstore conversation](examples/petstore-coach-conversation.md): the full workflow from intake to teach-back (steps 0 to 10), with a user who gets things wrong and is corrected |
 | Analyze | [Petstore report](examples/petstore-analyze-report.md): an insurer that must **send** cases to a partner (Swagger Petstore v2) |
 | Analyze | [FakeRESTApi report](examples/fakerestapi-analyze-report.md): a reading app that wants to **show** a partner's book catalog (FakeRESTApi.Web V1) |
 | Quick scan | [Petstore quick scan](examples/petstore-quick-scan.md): the same insurer case in about 400 words |
