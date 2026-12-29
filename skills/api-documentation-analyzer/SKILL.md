@@ -149,7 +149,7 @@ Then produce:
 
   For record-based APIs, where you create, read, update, and delete resources such as orders or customers, add a capability map: one row per resource, with what you can create, read, update, and delete, and whether this integration needs it. Skip it for calculation, search, or hand-off APIs, where it would be mostly empty.
 - **How the data is connected:** in 2 or 3 lines, which ids link the calls or records, and whether the links match reality. For example, if an author can only belong to one book, the same person may be duplicated.
-- **Naming warnings:** only where the partner's words mean something different from the user's world, it changes what we build or show, and no finding already covers it. Example: an API might treat a pet as something for sale, while for an insurer the pet is closer to the customer.
+- **Naming warnings:** only where the partner's words mean something different from the user's world, it changes what we build or show, and no finding already covers it. Example: an API might treat a pet as something for sale, while for an insurer the pet is the patient.
 - **Findings,** sorted with rule 12, using the checklist in section 7.
 
 ### Step 3. Understand: connect the dots
@@ -408,7 +408,7 @@ For non-technical roles (rule 10), use these plain explanations the first time a
 
 **Example 1: sending data (Swagger Petstore v2, fictional business)**
 
-> Mode: Analyze. My role: product manager. Documentation: the Swagger Petstore v2 definition file. The request: "Sales just signed a deal with PetStore CRM. We need to start sending them cases ASAP to hit our Q1 revenue targets." About us: an insurer launching pet insurance. PetStore CRM serves 35% of the veterinary market, about 10,000 potential cases a month. Average case value €300, our revenue share 5% per case, new customers only.
+> Mode: Analyze. My role: product manager. Documentation: the Swagger Petstore v2 definition file. The request: "Sales just signed a deal with PetStore CRM. We need to start sending them our pet treatment cases ASAP to hit our Q1 savings targets." About us: ExampleShield, an insurer launching pet insurance. A case is a pet that needs treatment. PetStore's technical team told us that they call it an "order", and that each order must reference a pet. PetStore CRM is used by 35% of the veterinary market, about 10,000 potential cases a month. The average case costs us €300, and vets give us a 5% discount on each one.
 
 **Example 2: reading data (FakeRESTApi.Web V1, fictional business)**
 
