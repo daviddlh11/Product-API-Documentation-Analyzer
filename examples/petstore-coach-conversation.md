@@ -1,10 +1,10 @@
 # Coach mode: example conversation (Swagger Petstore v2, fictional business)
 
-Coach mode goes one step at a time: it asks first, waits for your answer, then fills the gaps. This is the full conversation, from intake (step 0) to teaching it back (step 10). The user is a product manager who gets some things wrong on purpose, so you can see how the coach corrects them.
+Coach mode goes one step at a time: it asks first, waits for your answer, then fills the gaps. This is the full conversation, from intake (step 0) to teaching it back (step 10). The user is a fictional product manager who gets some things wrong on purpose, so you can see how the coach corrects them.
 
 ## You
 
-> My role: product manager. Documentation: the Swagger Petstore v2 definition file. The request: "Sales just signed a deal with PetStore CRM. We need to start sending them cases ASAP to hit our Q1 revenue targets." About us: an insurer launching pet insurance.
+> My role: product manager. Documentation: the Swagger Petstore v2 definition file. The request: "Sales just signed a deal with PetStore CRM. We need to start sending them our pet treatment cases ASAP to hit our Q1 savings targets." About us: ExampleShield, an insurer launching pet insurance.
 
 ## Assistant
 
@@ -14,346 +14,325 @@ One reminder before we start: don't paste API keys, passwords, customer data, or
 
 ### Step 0. Intake
 
-**Documentation used:** "Swagger Petstore", Swagger 2.0 definition file, API version 1.0.7. The file has no date.
+**Documentation used:** "Swagger Petstore", Swagger 2.0 definition file, API version 1.0.9. The file has no date.
 
 **What I inferred** (all to confirm):
 
 | Item | Inferred | Evidence |
 |---|---|---|
-| Direction | **We send.** | The request says "sending them cases". The file has create operations (`POST /pet`, `POST /store/order`, `POST /user`). Whether any of them fits a "case" is step 3. |
-| Freshness | **Open.** "ASAP" reads as a launch deadline (Q1), not as how fast each case must arrive. | Request wording. We'll settle it in step 1. |
-| Real or demo API | **Possibly a demo.** | `info.description` says "This is a sample server Petstore server". The host is `petstore.swagger.io`. The file offers a shared test key (`special-key`). The title is "Swagger Petstore", not "PetStore CRM". |
+| Direction | **We send.** | The request says "start sending them". The file has create operations, such as `POST /pet` and `POST /store/order`. |
+| Freshness | **Open.** "ASAP" reads as a launch deadline, not as how fast each case must arrive. | Request wording. We'll settle it in step 1. |
+| Real or demo API | **Possibly a demo.** | `info.description` says "sample server". The host is `petstore.swagger.io`. The file offers a shared test key (`special-key`). The title is "Swagger Petstore", not "PetStore CRM". |
 | Volume | **Not given.** | No numbers in the request. |
-| Goal | **Revenue in Q1** from cases sent to PetStore CRM. | "to hit our Q1 revenue targets". How a case becomes revenue isn't stated. |
+| Goal | **Savings in Q1** from cases sent to PetStore CRM. | "to hit our Q1 savings targets". How a case saves money isn't stated. |
 
-**Integration type (provisional):** case hand-off, we send to the partner. The demo signal matters most: if this file isn't PetStore CRM's real API, everything after step 0 is practice, not planning.
+**Integration type (provisional):** case creation, we send to the partner. The demo signal matters most: if this file isn't PetStore CRM's real API, everything after step 0 is practice, not planning.
 
 **To confirm:**
 
-1. What is a "case" for you (a quote, a lead, a signed policy?), and how does it turn into revenue? Any numbers: cases per month, value per case, your share, which customers count.
-2. What happens today: do cases reach PetStore CRM or vets some other way (email, another provider, nothing yet)? And which system on your side holds them?
+1. What is a "case" for you, and how does sending one save money? Any numbers: cases per month, cost per case, the discount.
+2. What happens today: do cases reach vets some other way, such as by phone or email?
 3. Where did this file come from: did PetStore CRM send it as their API, or did someone find it?
 
-**Your next action:** ask Sales for two things from the signed deal: the definition of a "case" and how you get paid for one. Answer 1 depends on it.
+**Your next action:** ask Sales what the signed deal says about the discount: how much, and on which treatments. Answer 1 depends on it.
 
-Start with question 1: what's a "case", and how does it make you money?
+Start with question 1: what's a "case", and how does it save you money?
 
 ## You
 
-> A case is a pet insurance policy a vet sells for us. PetStore CRM serves 35% of vets, about 10,000 potential cases a month, €300 average case value, our share is 5% per case, only new customers count. Today nothing exists, vets don't sell our insurance. Sales got the file by email from PetStore CRM. So that's 10,000 × €300 × 5% = €150k a month, easy.
+> A case is a customer's pet that needs treatment. When Luna the dog hurts her paw, that's a case. The deal works like garages in car insurance: we send vets more work, and they give us a 5% discount. PetStore CRM is used by 35% of vets, about 10,000 potential cases a month, and the average case costs us €300. Today our claims agents call the vets one by one. PetStore CRM sent Sales the file. So we save 10,000 × €300 × 5% = €150k a month, easy.
 
 ## Assistant
 
-Thanks, that closes most of step 0. Two updates to the inferred table:
+Luna is a good example, so let's keep her. Your answer closes most of step 0. One update to the inferred table:
 
 | Item | Inferred | Evidence |
 |---|---|---|
-| Direction | **Unclear now.** If a vet sells your policy inside PetStore CRM, the sold policy has to reach you. That's them sending to you, not you sending to them. | Your answer, against Sales' "sending them cases". |
-| Real or demo API | **Still possibly a demo**, even though PetStore CRM emailed it. | Same signals as before: "sample server", `petstore.swagger.io`, shared test key. We'll treat it as a finding in step 2. |
-
-**Integration type (provisional):** policy sales through a partner's vet software, new channel (nothing exists today).
+| Real or demo API | **Still possibly a demo**, even though PetStore CRM sent it. | Same signals as before. We'll treat it as a finding in step 2. |
 
 ### Step 1. Why: checking your math
 
-Your arithmetic is right: 10,000 × €300 × 5% = €150,000. That's €15 per policy. But it's the **ceiling**, not the forecast. It assumes three things:
+Your arithmetic is right: 10,000 × €300 × 5% = €150,000. That's €15 per case. But it's the **ceiling**, not the forecast. It assumes three things:
 
-1. **Every potential case becomes a sold policy.** 10,000 is the market PetStore CRM reaches, not the number of policies vets will sell. Nothing sells today, so you have no history to go on.
-2. **Every buyer is a new customer.** Only new customers count, so anyone who already holds a policy with you earns nothing.
-3. **€300 is earned once a month per case.** Is that a yearly premium, a monthly one, or a one-off? It changes the total.
+1. **You have 10,000 cases a month.** You're only launching pet insurance. 10,000 is the potential, not the number of Lunas you'll have in Q1.
+2. **Every customer accepts the vet you suggest.** Some will prefer the vet they already know.
+3. **Every vet applies the discount, on every treatment.** Someone has to check it.
 
 The formula with what's missing:
 
-**Monthly revenue = 10,000 × conversion rate (Target to agree) × share of new customers (Target to agree) × €300 × 5%**
+**Monthly savings = cases opened (Target to agree) × share of customers who accept (Target to agree) × €15**
 
-To give you a sense of scale without guessing the rate: each 1% of the 10,000 that becomes a new-customer policy is €1,500 a month.
+To give you a sense of scale: every 100 cases you really send save €1,500.
 
-The weakest assumption, as a skeptical finance lead would put it: "Vets aren't selling insurance today. Why would a large share of them start in Q1?"
+The weakest assumption, as a skeptical finance lead would put it: "We haven't launched yet. Where do 10,000 cases a month come from?"
 
-General knowledge, confirm with an expert: in many markets, someone who sells insurance must be registered or authorised as an intermediary. If vets need that, it affects how many can sell.
+There's also a second kind of value you didn't mention: your agents would stop calling vets one by one. Measure how long a call takes today, so you can show that saving too.
 
 **To confirm:**
 
-1. Who sends what? For example, do you send PetStore CRM your products and prices, and do they send you each sold policy? Or the other way round?
-2. What share of the 10,000 do you expect to buy, and is €300 a yearly premium, a monthly one, or a one-off? If nobody has a number yet, who could give you one (Sales, the deal, finance)?
-3. What does success look like at 3 months, 6 months, and 1 year, and how will you know a policy came through PetStore CRM?
+1. How many cases a month do you expect in the first months, and what share of customers would accept your vet? If you don't know, who could tell you?
+2. How fast must a case reach the vet?
+3. What does success look like in 3 months, 6 months, and 1 year?
 
 The smallest first version is a separate decision. We'll get to it in step 3.
 
-**Your next action:** take the formula above to whoever owns the Q1 target. Ask them which conversion rate the target assumes.
+**Your next action:** take the formula above to your head of claims, and ask for the two missing numbers.
 
-Start with question 1: who sends what?
+Start with question 1: how many cases, and how many customers would accept?
 
 ## You
 
-> Both ways, I think. The vet adds the pet in PetStore CRM, they send us the pet, we send back a price, and when the owner signs, they tell us. The vet needs the price while the owner is still in the room. €300 is the yearly premium. Sales assumes 2% of the 10,000 buy. Success: in 3 months, 50 vets selling. In 6 months, €150k a month. In 1 year, we're the default insurer in PetStore CRM. We'll measure policies sold.
+> Claims expects 2,000 cases a month at first, and thinks 6 in 10 customers would accept our vet. The case should arrive in a few minutes, because the pet is waiting. Success: in 3 months, 50 clinics receiving cases. In 6 months, €150k a month saved. In 1 year, all our customers are happy with their vet. We'll measure cases sent.
 
 ## Assistant
 
-Clear flow. Two updates to the inferred table:
+Now you have real numbers to work with. One update to the inferred table:
 
 | Item | Inferred | Evidence |
 |---|---|---|
-| Direction | **Both:** they send the pet and the signed policy, we send a price. | Your answer. Step 2 checks whether the API allows it. |
-| Freshness | **Real time** for the price: the owner is in the room. | Your answer. |
+| Freshness | **Near real time**, a few minutes. | Your answer: the pet is waiting. |
 
-**Integration type:** real-time, two-way policy sales through a partner's vet software.
+**Integration type:** near real-time case creation, one way.
 
 ### Step 1. Your case, corrected
 
-Your 2% gives the first real number:
-
-1. 10,000 potential cases × 2% = 200 policies a month
-2. 200 × €300 × 5% = €3,000 a month, if every buyer is a new customer
-3. Real figure = €3,000 × share of new customers (**Target to agree**)
+1. 2,000 cases × 60% = 1,200 cases sent a month
+2. 1,200 × €15 = **€18,000 saved a month**
+3. Over a year: €216,000, if nothing changes
 
 What to fix:
 
-- **Your 6-month target doesn't match your own rate.** €150k a month needs all 10,000 to buy. At 2% it's €3,000, fifty times less. One of the two numbers has to change. That's a call for whoever owns the Q1 target, not for me.
-- **"Policies sold" can't measure this on its own.** Only policies that came through PetStore CRM, from new customers, count. Each policy needs a source and a new-customer check. Step 2 shows whether the API helps.
-- **"Default insurer in 1 year" isn't measurable yet.** Turn it into a number you choose, such as active vets or a share of sales.
-- **50 vets in 3 months** is measurable. Keep it.
-
-The minimum viable integration comes in step 3, as a decision.
+- **Your 6-month target doesn't match your own numbers.** €150k a month needs 10,000 cases sent. With 1,200 it's €18,000, about eight times less. One of the two has to change. That's a call for whoever owns the savings target, not for me.
+- **"Cases sent" doesn't prove savings.** A case only saves money if the vet applies the discount. You need the final cost of each one. Step 2 shows whether the API helps.
+- **"All our customers are happy" isn't measurable yet.** Turn it into a number you choose, such as a satisfaction score after treatment.
+- **50 clinics in 3 months** is measurable. Keep it.
 
 **To confirm:**
 
-1. Is the 5% paid once per policy, or every year it renews? It changes the €3,000.
-2. Who will reconcile the €150k target with the 2% rate?
+1. Who will reconcile the €150k target with the €18,000?
+2. How long does an agent spend today finding and calling a vet?
 
-**Your next action:** send the three-line math above to the owner of the Q1 target.
+**Your next action:** send the three-line math above to the owner of the savings target.
 
 ### Step 2. Read the documentation
 
 Open the file yourself, in Swagger UI or by importing it into Postman. Then tell me:
 
 1. How do we prove we're allowed to call this API?
-2. Which operations would you use for "they send us the pet", "we send a price", and "they tell us it's signed"?
+2. Which operations would you use to send Luna's case?
 3. Which fields are required for those?
 
 ## You
 
-> Auth is OAuth2, it says `petstore_auth`. For the pet I'd use `GET /pet/{petId}`. For the price I found nothing, maybe `PUT /pet` with the price in a tag? For the signed policy, `POST /store/order`. Required: `name` and `photoUrls` on the pet. Order has nothing required, which seems easy.
+> Auth is OAuth2, it says `petstore_auth`. PetStore's technical team told us that a case is called an "order" in their CRM, so I'd use `POST /store/order`. One call and it's done. An order has nothing required, which seems easy.
 
 ## Assistant
 
-Good start. You found the right schemas and spotted that price is missing. What to correct:
+Asking their technical team was the right move: you'd never guess "order" from the documentation. What to correct:
 
-- **Authentication is mixed, not just OAuth2.** `GET /pet/{petId}` uses an `api_key` header instead, and `POST /store/order`, the call you picked, has no security at all.
-- **`GET /pet/{petId}` needs an id you don't have yet.** To find new pets you'd have to ask repeatedly with `GET /pet/findByStatus`.
-- **A price in a tag is a workaround the partner never agreed to.** `Tag` is just `id` and `name`. Don't build on it.
-- **"Nothing required" isn't easy, it's a gap.** The API won't tell you what it needs to accept an order.
-- **You missed:** every call in this file is one *we* make to *them*. Nothing lets PetStore CRM call us.
+- **It's two calls, not one.** An order points to a pet through `petId`. If Luna isn't in PetStore yet, you must create her first with `POST /pet`.
+- **Authentication isn't the same everywhere.** `POST /pet` uses OAuth2, but `POST /store/order`, the call you picked, has no security at all.
+- **You missed two required fields.** They're on the pet, not on the order: `name` and `photoUrls`.
+- **"Nothing required" isn't easy, it's a gap.** The API won't tell you what it needs to accept an order, or stop you from sending one without a pet.
 
 ### Call chain
 
 | Call | We send | We get back | Feeds into |
 |---|---|---|---|
-| 1. `GET /pet/findByStatus`, repeated | `status` (available, pending, sold) | List of `Pet` | Finding new pets |
-| 2. `GET /pet/{petId}` | `petId`, `api_key` header | One `Pet`: name, category, tags, status | Pricing, on our side |
-| 3. Send the price | No operation exists | | B2 |
-| 4. Learn the policy is signed | No operation exists. Closest is `GET /store/order/{orderId}`, an order for a pet | `Order` | B2 |
+| 1. `POST /pet` | `name`, `photoUrls` | Only the 405 error is documented | `petId` for the order |
+| 2. `POST /store/order` | `petId`, `quantity`, `status` | 200 with the `Order` | Order id, saved on our case |
+| 3. `GET /store/order/{orderId}`, maybe later | Order id | 200 with the `Order` | Case status |
 
 | Resource | Create | Read | Update | Delete | Needed? |
 |---|---|---|---|---|---|
-| Pet | `POST /pet` | `GET /pet/{petId}`, `findByStatus`, `findByTags` | `PUT /pet`, `POST /pet/{petId}` | `DELETE /pet/{petId}` | Read |
-| Order | `POST /store/order` | `GET /store/order/{orderId}` | None | `DELETE /store/order/{orderId}` | Unclear (step 3) |
-| User | `POST /user`, two bulk creates | `GET /user/{username}` | `PUT /user/{username}` | `DELETE /user/{username}` | Unclear (step 3) |
+| Pet | `POST /pet` | `GET /pet/{petId}` | `PUT /pet` | `DELETE /pet/{petId}` | Create |
+| Order | `POST /store/order` | `GET /store/order/{orderId}` | None | `DELETE /store/order/{orderId}` | Create, maybe read |
+| User | `POST /user` | `GET /user/{username}` | `PUT /user/{username}` | `DELETE /user/{username}` | Unclear (step 3) |
 
-**How the data is connected:** an `Order` points to a pet through `petId`. Nothing links a `User` to a `Pet` or an `Order`, so the API can't say who owns a pet or who bought.
+**How the data is connected:** an `Order` points to a pet through `petId`. Nothing links a `User` to a `Pet` or an `Order`, so the API can't say who Luna's owner is.
 
-**Naming warning:** here a pet is stock for sale. `Pet.status` is available, pending, or sold, and an order is someone buying a pet. For you the pet is the insured animal. A "sold" pet isn't a sold policy.
+**Naming warning:** here a pet is stock for sale. `Pet.status` is available, pending, or sold. For you, the pet is the patient. Luna is not for sale, so never show that status.
 
 ### Findings
 
 **Blockers**
 
-- **B1. It looks like a public demo, not PetStore CRM's API.** `info.description` says "This is a sample server Petstore server", the host is `petstore.swagger.io`, a shared test key (`special-key`) is published, and the title is "Swagger Petstore". Nothing after this is final until PetStore CRM confirms its real API and environments.
-- **B2. No quote, price, or policy anywhere.** No operation or field for them in any schema (`Pet`, `Order`, `User`, `Category`, `Tag`, `ApiResponse`). The goal needs a price sent and a signed policy reported, also to count revenue.
-- **B3. A write call you picked has no authentication.** `POST /store/order` has no security entry. Neither do the `/user` calls.
+- **B1. It looks like a public demo, not PetStore CRM's API.** See the evidence in step 0. Its only server is the public one, so there's no partner test environment either. Nothing after this is final until PetStore CRM confirms its real API.
+- **B2. You can create an order without authentication.** `POST /store/order` has no security entry. If the real API works like this, anyone could create a case in your name.
+- **B3. The savings can't be checked.** No schema has a field for the treatment cost or the discount.
+- **B4. The case details have nowhere to go.** `Order` has no field for the treatment, the owner, or the clinic. The vet would receive Luna's name, but not that her paw hurts.
+- **B5. No privacy terms.** The vet needs to contact the owner, but nothing says how owner data is used or kept.
 
 **Design impacts**
 
-- **D1. Authentication is mixed.** OAuth2 implicit flow (`petstore_auth`, scopes `read:pets` and `write:pets`) on most pet calls, an `api_key` header on `GET /pet/{petId}` and `GET /store/inventory`. General knowledge, confirm with engineering: the implicit flow is built for a person logging in through a browser, not for one system calling another. Flag this to your engineering lead.
-- **D2. No way to be told about changes.** No webhooks, no "changed since" filter. You'd keep polling `findByStatus`, which has no paging, and orders can only be read one id at a time. That fights your real-time need.
-- **D3. No owner on a pet or order** (see how the data is connected). You can't issue a policy without a policyholder.
-- **D4. Errors are partly documented.** `POST /pet` lists only `405 Invalid input` and no success response, so we don't know if it returns the new id. No server errors anywhere.
-- **D5. Security and privacy gaps.** `schemes` allows `http` as well as `https`. `GET /user/login` takes the password in the URL, "in clear text". `User` includes `password` and is returned by `GET /user/{username}`. No privacy or retention rule.
-- **D6. No rate limits on the calls you'd use.** Only `GET /user/login` returns an `X-Rate-Limit` header.
+- **D1. The pet's ID isn't documented.** `POST /pet` lists only `405 Invalid input` and no success response. You need that ID for the order.
+- **D2. No order field is required.** Your own form has to check that there's a pet.
+- **D3. The OAuth2 flow doesn't fit.** `petstore_auth` uses the implicit flow. General knowledge, confirm with engineering: it's built for a person logging in through a browser, not for one system calling another.
+- **D4. Errors are partly documented.** No authentication or server errors on the calls you'd use.
+- **D5. No rate limits on your calls.** Only `GET /user/login` returns an `X-Rate-Limit` header.
+- **D6. Status is hard to follow.** `GET /store/order/{orderId}` accepts only ids from 1 to 10, and the API can't notify you of changes.
 
-**Documentation hygiene** (one partner request): copy-pasted descriptions, such as the `orderId` parameter described as "ID of pet", and a typo, "will generated exceptions".
+**Documentation hygiene** (one partner request): a typo, "will generated exceptions", and an order described as "purchasing the pet".
 
 **To confirm:**
 
-1. Is this the only file PetStore CRM sent? Any PDF, contract annex, or test environment address with it?
-2. Who leads engineering on your side, for D1 and B3?
+1. Did PetStore's team tell you in writing that a case is an order?
+2. Who leads engineering on your side, for B2 and D3?
 
 **Your next action:** ask Sales to put B1 to PetStore CRM today. Everything else depends on it.
 
 ### Step 3. Connect the dots
 
-1. Map your concepts to theirs: pet, owner, vet, price, signed policy. Which have no match?
-2. Working backwards: what's the last call that proves you earned the money?
+1. Map your concepts to theirs: pet, owner, treatment, clinic, case status, discount. Which have no match?
+2. Working backwards: what's the last call that creates the case, and what does it need?
 3. What's the smallest first version you'd ship?
 
 ## You
 
-> Pet = `Pet`, owner = `User`, vet = maybe `Category`? Price has no match. Signed policy = `Order` with status "approved". The last call is `POST /store/order`. First version: the full flow for all PetStore CRM vets in Q1, price shown in the CRM, policy signed there, plus a monthly commission report.
+> Pet = `Pet`, owner = `User`, treatment = maybe a tag on the pet? Clinic has no match. Case status = order status, so "delivered" means treated. Discount has no match. The last call is `POST /store/order` and it needs the `petId` from `POST /pet`. First version: all clinics in Q1, with live status and a savings dashboard.
 
 ## Assistant
 
-Your mapping is a fair first try. Three corrections:
+You worked backwards perfectly this time: the order needs the pet, so the pet comes first. Three corrections on the mapping:
 
-- **Owner = `User` has no link to anything** (D3). It's a guess, not a match.
-- **`Category` is the pet's category,** not a clinic. There's no vet anywhere.
-- **`POST /store/order` can't prove you earned anything.** It's a call *we* make to place an order for a pet. If we create the "sale", it proves nothing about the vet. Proof has to come from the partner or from your own policy system.
+- **Owner = `User` has no link to anything.** You could create Luna's owner, but nobody would know she's theirs. It's a guess, not a match.
+- **The treatment in a tag is a workaround the partner never agreed to.** A vet may never look there. Ask first (B4).
+- **"Delivered" may not mean treated.** The file only lists three words: placed, approved, delivered. It doesn't say what they mean for a vet.
 
 ### Translation table
 
 | Our concept | Their concept | Evidence | Confidence | Confirm with partner? |
 |---|---|---|---|---|
-| Insured animal | `Pet` | `Pet`: name, category, tags, status | Medium | Yes |
-| Species | `Category`? | `Category` is only `id` and `name`, no description | Low | Yes |
-| Policyholder | `User`? | Not linked to `Pet` or `Order` (D3) | Low | Yes |
-| Vet or clinic | None | No vet, clinic, or account field in any schema | **Blocked** | B4 |
-| Price | None | No price field anywhere | **Blocked** | B2 |
-| Signed policy | `Order`, status approved? | `Order`: petId, quantity, shipDate, status, complete. No price, no owner | Low | B2 |
+| Case | `Order` | PetStore's technical team told you | Medium | Yes, in writing |
+| Patient | `Pet` | `Order.petId` points to it | Medium | Yes |
+| Case status | `Order.status`? | placed, approved, delivered, not explained | Low | Yes |
+| Owner | `User`? | Not linked to `Pet` or `Order` | **Blocked** | B4 |
+| Treatment | None | No field in any schema | **Blocked** | B4 |
+| Clinic | None | No field in any schema | **Blocked** | B4 |
+| Cost and discount | None | No field in any schema | **Blocked** | B3 |
 
-**New blocker:**
-
-- **B4. No vet or clinic in the API.** Your 3-month goal, "50 vets selling", can't be measured from it.
-
-**Working backwards:** the goal is a signed policy, from a new customer, credited to PetStore CRM. That needs a policyholder (D3), the pet's details (`findByStatus` or `GET /pet/{petId}`), an accepted price (B2), and the vet behind it (B4). The API supplies only the pet. A normal day means one `findByStatus` call per polling interval, all day, each returning the full list (D2, D6), just to notice new pets.
+**Calls a day:** 1,200 cases a month is about 40 a day, so about 80 calls. That's low, but ask for the limits anyway (D5).
 
 ### Decisions you own
 
 | # | Decision | Options | Owner | Needed before |
 |---|---|---|---|---|
-| C1 | First version | A) Full in-CRM flow, as you proposed. Waits on B1, B2, B4, D3. B) **Proposal:** vets hand owners a PetStore CRM referral link or code to your own quote page. No API calls, so it avoids every blocker. Rough size: small (assumption for engineering to confirm). C) Wait for PetStore CRM's real API before building anything. | You, with Sales and engineering | Engineering estimates |
-| C2 | Source of truth for "came from PetStore CRM" | Referral code on your side, a monthly partner statement, or an API event if their real API has one | You, with finance | Launch |
-| C3 | How you decide "new customer" | Match on email, on name and address, or on any existing policy with you | You, with finance and legal | First commission statement |
-
-Your proposal is option A for every vet at once. The monthly commission report needs signed policies, so it waits on C2.
+| C1 | First version | A) Everything at once, as you proposed. Waits on B1 to B5 and D6. B) **Proposal:** send new cases one way to a few clinics, save PetStore's ids, and check the discount on the invoices. Still waits on B1, B2, B4 and B5. Rough size: medium (assumption for engineering to confirm). C) Keep calling, but only clinics that use PetStore, and ask for the discount by phone. No API needed. | You, with engineering and claims | Engineering estimates |
+| C2 | What a case contains | Pet and treatment / plus owner contact / plus chosen clinic | You, with legal and claims | Partner data agreement |
+| C3 | How savings are proven | PetStore reports the cost / you read it from the invoices / both | You, with finance | Launch |
 
 **To confirm:**
 
-1. Does the deal require the sale to happen inside the CRM? That decides whether option B is allowed.
+1. Does the deal give you the discount if you send the case by phone? That decides whether option C can start now.
 
-**Your next action:** take C1's three options to Sales and your engineering lead.
+**Your next action:** take C1's three options to your head of claims and your engineering lead.
 
 ### Step 4. Draw it
 
-Before I draw anything: sketch the main flow in words, from the vet's first action to the money, for the version you're leaning toward.
+Before I draw anything: sketch the main flow in words, from the claims agent's first action to the created case.
 
 ## You
 
-> Sales says the deal says "integrated in the CRM", so B is only a fallback. We go with A, but as a pilot. Sketch: 1. Vet opens the pet in PetStore CRM. 2. We get the pet. 3. We show the price in the CRM. 4. Owner says yes, vet clicks sell. 5. We get paid.
+> The deal covers phone cases too, so we start with C and build B. Sketch: 1. The claims agent fills in the case form. 2. We create the order. 3. We create the pet. 4. The vet gets the case. 5. The agent sees that it worked.
 
 ## Assistant
 
-Noted: C1 is A as a pilot, with B as the fallback. Your sketch has the right order. Here's what it skips:
+Good decision: you start saving before anyone writes code. Noted: C1 is C now, then B.
 
-- **Step 2 "we get the pet":** nothing pushes it to you. You keep asking until it appears (D2), while the owner waits.
-- **Between 4 and 5, the owner's details and consent.** No policyholder, no policy (D3, D5).
-- **Between 4 and 5, your own work:** issuing the policy and the new-customer check (C3).
-- **Steps 3 and 4 don't exist in the API** (B2).
-- **Step 5:** nothing reports a signed policy or money (B2, C2).
+Your sketch has all the pieces. Here's what to fix:
 
-The main flow for the pilot, with the blind spots marked:
+- **Steps 2 and 3 are the wrong way round.** In step 3 you told me the order needs the pet's ID, so Luna goes first. This is why drawing helps: it's easy to say it right and still draw it wrong.
+- **There's a hidden arrow between them.** PetStore has to give you Luna's ID. That answer isn't documented (D1).
+- **Step 4 is an assumption.** Nothing in the file says how or when the vet sees the order.
 
 ```mermaid
 sequenceDiagram
+    actor CA as Claims agent
+    participant ES as ExampleShield Backoffice
+    participant PS as PetStore API
     actor V as Vet
-    actor O as Pet owner
-    participant PS as PetStore CRM API
-    participant INS as Our systems
-    V->>PS: Adds or opens the pet (assumed)
-    loop Until the new pet appears (assumed)
-        INS->>PS: GET /pet/findByStatus
-        PS-->>INS: Pets with status available
+    CA->>ES: Fill in the case form and submit
+    ES->>PS: POST /pet with name and photoUrls
+    alt Pet created
+        PS-->>ES: Pet ID (assumed, not documented)
+        ES->>PS: POST /store/order with petId
+        PS-->>ES: 200 with the order
+        ES-->>CA: Show that the case was created
+        PS->>V: Vet sees the case (assumed)
+    else Invalid input
+        PS-->>ES: 405 Invalid input
+        ES-->>CA: Case not sent, check the pet details
     end
-    alt Pet deleted before we read it
-        INS->>PS: GET /pet/petId
-        PS-->>INS: 404 Pet not found
-        Note over V,INS: Vet sees no price, owner may leave
-    else Pet found
-        INS->>INS: Prices the policy (assumed)
-        Note over PS,INS: No call to send the price back - B2
-        V->>O: Shows the price (assumed)
-        O->>V: Agrees and gives contact details (assumed)
-        Note over V,INS: No owner field and no consent - D3 and D5
-        INS->>INS: Issues policy and checks new customer (assumed)
-        Note over PS,INS: API never reports a signed policy - B2 and C2
-    end
+    Note over PS,V: API never reports the cost or the discount
 ```
 
 **To confirm:**
 
-1. Did Sales quote the contract wording, or summarize it? "Integrated" could still allow a link from the CRM.
+1. How will the vet find out that there's a new case: a screen, an email, or a call?
 
-**Your next action:** show the diagram to your engineering lead and ask which arrows they'd build.
+**Your next action:** explain the drawing to a claims agent, and ask what's missing.
 
 ### Step 5. The devil is in the details
 
-1. If the pet isn't found, what does the vet see?
-2. If the price doesn't come back fast enough, what happens to the owner in the room?
-3. What if the same animal reaches you twice?
+Go through the drawing arrow by arrow and start with what would hurt Luna most:
+
+1. If PetStore rejects the pet, what does the agent see?
+2. If Luna is created but the order fails, what do you do?
+3. If PetStore doesn't answer at all, what happens to the case?
 
 ## You
 
-> 1. Show "pet not found" and let the vet retry. 2. The vet can call our call center. 3. Duplicates won't happen, each pet has an id.
+> 1. We show "405 Invalid input". 2. We start again from the beginning. 3. That won't happen, PetStore is a big company.
 
 ## Assistant
 
-1 and 2 are reasonable. Two corrections:
-
-- **"Pet not found" is the API's wording, not a message for a vet.** Tell the vet what to do next.
-- **The call center fallback loses the credit.** Unless the call center records the source (C2), that sale won't count for PetStore CRM. It also needs the pet details.
-- **Duplicates will happen.** The id belongs to the record, not to the animal. Two clinics, or one vet entering a pet twice, create two ids for the same animal. That's a new finding:
-  - **D7. The API can't tell when two records are the same animal.** `Pet` has no unique animal identifier. Risk: two policies, or commission counted twice.
+- **1. An agent can't do anything with "405 Invalid input".** Tell them what to fix, such as "Check the pet's name and photo".
+- **2. Starting again creates a second Luna.** You already have her ID, so keep it and retry only the order. That's a new finding and a new decision:
+  - **D7. A case can be half created or duplicated.** The two calls are separate, and no duplicate check is documented.
+  - **C4. If the pet is created but the order fails:** retry the order with the same pet, or hold the case for the agent. Owner: you, with engineering and claims. Needed before design.
+- **3. It will happen, even to big companies.** You don't need a perfect solution on day one. Save the case, alert the team, and let the agent call the vet. You already know how to do that, because it's what you do today.
 
 ### Error table
 
 | Call | Code | What it means | Customer sees | Proposed behaviour | Who decides |
 |---|---|---|---|---|---|
-| `GET /pet/{petId}` | 404 | Pet not found | Vet: no price | Proposal: "We couldn't find this pet. Check the record, or give the owner the referral link" (C1 fallback) | You, with design |
-| `GET /store/order/{orderId}` | 404 | Order not found | Nobody directly. Your sales count | Proposal: don't count it as sold, flag it for reconciliation | You, with finance |
+| `POST /pet` | 405 | Invalid input | Nothing. The agent sees "Check the pet's name and photo" | Keep the form filled in, so the agent only fixes what's wrong | You, with design |
+| `POST /store/order` | 400 | Invalid Order | Nothing. The agent sees "Case on hold" | Keep the pet's ID and follow C4 | You, with engineering |
 
-The 400 codes on `GET /pet/{petId}`, `GET /pet/findByStatus`, and `GET /store/order/{orderId}` (invalid id or status) look the same to the vet. Engineering owns them.
-
-**Undocumented cases:** timeouts, which matter most with the owner waiting. Authentication failures, with no 401 or 403 anywhere. Server errors (D4). Rate limits (D6). Duplicates (D7).
+**Undocumented cases:** no answer from PetStore, authentication failures, server errors (D4), rate limits (D5), and an order whose pet doesn't exist.
 
 Share this with the people who'll build and test it, such as design, engineering, and QA. They will help you complete it.
 
 **To confirm:**
 
-1. Will your call center handle pet insurance at launch?
+1. How long can a case wait before an agent must call the vet?
 
 **Your next action:** send the error table to your designer and QA lead.
 
 ### Step 6. Try it
 
-The documented server, `petstore.swagger.io`, is a public demo, so it counts as a test environment. Use made-up data only. Which 3 calls would you try first in Swagger's "Try it out", and what would each prove?
+The documented server, `petstore.swagger.io`, is a public demo, so it counts as a test environment. Which 3 calls would you try first in Swagger's "Try it out", and what would each prove?
 
 ## You
 
-> 1. `GET /pet/findByStatus` with "available", to see the pets. 2. `POST /store/order` to create a fake policy. 3. `GET /user/login` with my work login, to check access.
+> 1. `POST /pet` with a real customer's dog, to see if it works. 2. `POST /store/order` with that pet's ID. 3. `GET /pet/{petId}` with an ID that doesn't exist.
 
 ## Assistant
 
-- **1 is good.** Also check how many pets come back and how long it takes.
-- **2 is fine with made-up data,** but it doesn't create a policy. What it shows is whether a write goes through with no key (B3).
-- **3: never.** Don't put your work login, or any real password, into a public demo. This call sends the password in the URL (D5). You don't need it to check access.
+- **1: right call, wrong data.** This is a public demo, so anyone could see it. Use a made-up Luna, never a real customer's pet.
+- **2 is good.** Also check that it works without any key (B2).
+- **3 is good.** You're testing a failure, which most people forget.
 
 | Test | What to check |
 |---|---|
-| `GET /pet/findByStatus`, status available | How many pets come back, and how long it takes, with no paging (D2, D6) |
-| `POST /pet` with a made-up pet, then `GET /pet/{petId}` with the new id | Whether the create returns an id at all (D4), and whether the pet was really saved |
-| `GET /pet/{petId}` with an id that doesn't exist | Whether you get the documented 404 |
-| `POST /store/order` with no key | Whether it accepts a write with no authentication (B3) |
-| `GET /user/{username}` with `user1` (the file's own test value) | Whether the response includes a password (D5) |
-| `GET /store/order/{orderId}` with 11 | The file says ids outside 1 to 10 "will generated exceptions". See what really comes back |
+| `POST /pet` with a made-up Luna and an empty photo list | Whether it's accepted, and whether it returns an ID (D1) |
+| `GET /pet/{petId}` with that ID | Whether Luna was really saved |
+| `POST /store/order` with that `petId` and no key | Whether it accepts an order with no authentication (B2) |
+| `POST /store/order` without a `petId` | Whether an order without a pet is accepted (D2) |
+| The same order sent twice | Whether it creates a duplicate (D7) |
+| `GET /pet/{petId}` with an ID that doesn't exist | Whether you get the documented 404 |
 
-Results describe the demo, not PetStore CRM's real API (B1). Never use real customer data.
+Results describe the demo, not PetStore CRM's real API (B1).
 
 **To confirm:**
 
@@ -363,124 +342,127 @@ Results describe the demo, not PetStore CRM's real API (B1). Never use real cust
 
 ### Step 7. Connect with users
 
-1. What will the vet see in the CRM, screen by screen?
-2. Which fields do you need to issue a pet policy?
+1. What will the claims agent see, screen by screen?
+2. Which information does the vet need to treat Luna?
 
 ## You
 
-> I ran 1 and 3. The first returned a long list, the third gave a 404 as documented. The vet sees a "Get insurance price" button, then the price, then "Sell". To issue a policy we need pet name, species, breed, age, owner name, and email.
+> I ran the first three. Creating Luna returned her with an ID, I could read her back, and the order worked without a key. The agent sees the case form and then "Case created". The vet needs the pet's name, species, age, what's wrong, and the owner's phone number.
 
 ## Assistant
 
-Useful results. A long list with no paging confirms D6 matters. Your screens are a good outline, but one thing is missing: **those screens live in PetStore CRM's product, not yours.** Neither the button nor the price exists in the API (B2), so PetStore CRM would have to build them.
+Useful results. In the demo, D1 has an answer: the ID does come back. Ask PetStore to document it for the real API. The order without a key confirms B2 in the demo, so raise it with your engineering lead.
+
+Your vet list shows the biggest problem: **of the five things the vet needs, only the name has a clear place in the API** (B4).
 
 ### Product impact
 
-- **New in the CRM:** a price button, a price screen, a sell step. Built by PetStore CRM, so it depends on their roadmap.
-- **States the vet sees:**
-  - **Loading:** the owner is waiting.
-  - **Success:** the price.
-  - **Empty:** missing species or age, so no price.
-  - **Not available:** a clinic outside the pilot, or a breed you don't cover.
-  - **Error:** step 5.
-- **Legal display** (general knowledge, confirm with an expert): before buying insurance, the customer usually must receive pre-contract information, in the EU a standard product information document, and agree to their data being shared.
-- **Where users leave:** with the referral link or the call center fallback, the owner leaves the CRM. You lose the credit unless a code travels with them (C2).
+- **Changed for the agent:** the case form needs a photo, or a decision to send none, because `photoUrls` is required.
+- **States the agent sees:**
+  - **Sending:** a few seconds.
+  - **Created:** the case is in PetStore. Don't write "the vet has seen it", because you don't know that.
+  - **Not sent:** what to fix.
+  - **On hold:** PetStore isn't answering, so call the vet.
+- **Legal display** (general knowledge, confirm with an expert): the owner must know that their data goes to a vet, and why.
+- **Where you lose sight of the case:** once it's in PetStore, neither the agent nor the owner can see what happens next (D6).
 
 ### Data mapping
 
 | Direction | Field | Documented as required? | Can be empty? | Do we have it, or what do we do with it? | Validation |
 |---|---|---|---|---|---|
-| We receive | `Pet.id` | No | Yes | Key to link the pet to its price | int64 |
-| We receive | `Pet.name` | Yes | No | Show it on the price and the policy | Text, no rules |
-| We receive | `Pet.category.name`, species? | No | Yes | Proposal: if empty, ask the vet to pick a species before pricing | Free text |
-| We receive | `Pet.status` | No | Yes | Ignore: it means for sale (naming warning) | available, pending, sold |
-| We receive | `Pet.photoUrls` | Yes | No | Not needed for pricing | List of text |
-| We receive | Breed | Not in schema | | Needed for pricing | |
-| We receive | Age or date of birth | Not in schema | | Needed for pricing | |
-| We receive | Unique animal id, such as a microchip number | Not in schema | | Needed against duplicates (D7) | |
-| We receive | Owner name and email | Not in schema on `Pet` (`User` has them, unlinked, D3) | | Needed for the policy | |
-| We receive | Owner consent | Not in schema | | Needed before sharing data (D5) | |
-| We send | Price | Not in schema (B2) | | **Ask** | |
+| We send | `Pet.name` | Yes | Not stated | **Ask** | Text |
+| We send | `Pet.photoUrls` | Yes | Not stated | **Ask.** Could be an empty list, if the real API accepts it | List of text |
+| We send | `Pet.category`, species? | No | Not stated | **Ask** | `id` and `name` |
+| We send | `Pet.status` | No | Not stated | Leave out: it means for sale | available, pending, sold |
+| We send | `Order.petId` | No, but you need it | Not stated | Yes, from `POST /pet` | int64 |
+| We send | `Order.quantity` | No | Not stated | Proposal: always 1 | int32 |
+| We send | `Order.status` | No | Not stated | Proposal: placed | placed, approved, delivered |
+| We send | Age | Not in schema | | **Ask** | |
+| We send | What's wrong with the pet | Not in schema (B4) | | **Ask** | |
+| We send | Owner's phone number | Not in schema on `Pet` or `Order` (B4, B5) | | **Ask** | |
+| We receive | `Pet.id` | Response not documented (D1) | | Save it on the case | int64 |
+| We receive | `Order.id` | Not stated | Not stated | Save it on the case. If it's missing, alert the team | int64 |
+| We receive | Treatment cost and discount | Not in schema (B3) | | Read them from the invoice (C3) | |
 
 **To confirm:**
 
-1. Which pet data does your pricing really need? Breed and age, or more?
-2. Who on your side owns the vet's experience if PetStore CRM builds the screens?
+1. Which of the five things does your case form already ask for?
 
-**Your next action:** get the list of pricing factors from your pricing team.
+**Your next action:** ask two vets what they need to know before a pet arrives.
 
 ### Step 8. Rollout
 
-1. Which vets go first, and why?
+1. Which clinics go first, and why?
 2. What would make you stop and roll back?
 
 ## You
 
-> All PetStore CRM vets on January 1st. Q1 is the target, so we can't wait. We'd roll back if sales are low.
+> All PetStore clinics from the first day of Q1, because the target is Q1. We'd roll back if we save less than expected.
 
 ## Assistant
 
 Two corrections:
 
-- **All vets on day one is the riskiest option.** Real owners, their personal data, and a regulated product, with B1 to B4 still open. A pilot fits better.
-- **Low sales isn't a rollback trigger.** It's a business signal you review. Rollback triggers are about harm.
+- **All clinics on day one is the riskiest option.** If something fails, it fails for every pet at once. You're already saving by phone (C1), so you can afford a pilot.
+- **Low savings isn't a rollback trigger.** It's a business signal you review. Rollback triggers are about harm.
 
 Every threshold below is an example to agree with your team.
 
-- **Approach:** a pilot launch first, because a wrong price or leaked owner data reaches real customers. Then progressive, for example 10%, 25%, 50%, then 100% of PetStore CRM vets.
-- **Pilot scope:** a few clinics in one region, with vets trained for it.
+- **Approach:** a pilot launch first, because a lost case means a pet without treatment. Then progressive, for example 25%, 50%, then 100% of clinics.
+- **Pilot scope:** a few clinics in one city that your agents already know.
 - **Rollback triggers:**
-  - Any policy issued with the wrong pet or owner.
-  - Price failures above an agreed rate.
-  - Any owner data sent somewhere it shouldn't go (D5).
-- **Tell before launch:** your support team and call center, Sales, PetStore CRM, compliance and legal, and the pilot vets.
+  - Any case that shows as created but never reached the vet.
+  - Cases on hold above an agreed rate.
+  - Any owner data sent without consent (B5).
+- **Tell before launch:** claims agents, support, legal, PetStore CRM, and the pilot clinics.
 
 **Expanded, since this is Coach mode:**
 
-- **Sandbox testing:** 10 to 20 cases on PetStore CRM's real test environment, once B1 is answered. Cover a normal pet, a missing species, a deleted pet, a duplicate animal (D7), and a slow response.
-- **Pre-mortem:** "It's the end of Q1 and this failed. Why?" Likely answers: the real API never arrived (B1), vets ignored the button, commission disputes (C2).
-- **Communication plan:** the Q1 target owner gets the realistic number from step 1. The partner gets a shared launch checklist. Internal teams get support scripts.
+- **Sandbox testing:** 10 to 20 cases on PetStore CRM's real test environment, once B1 is answered. Cover a normal case, a pet without a photo, a rejected order, a repeated case (D7), and no answer from PetStore.
+- **Pre-mortem:** "It's the end of Q1 and this failed. Why?" Likely answers: the real API never arrived (B1), vets didn't know what was wrong with the pet (B4), or nobody could prove the discount (B3).
+- **Communication plan:** the target owner gets the €18,000 from step 1, not the ceiling. The clinics get a one-page guide. The agents get a short training and a number to call.
 
 **To confirm:**
 
-1. Is January 1st in the contract, or Sales' hope?
+1. Is there a start date in the contract, or is Q1 only your target?
 
-**Your next action:** run the pre-mortem with Sales and your engineering lead.
+**Your next action:** run the pre-mortem with claims and your engineering lead.
 
 ### Step 9. Business data and metrics
 
-What will you track from day one, so you can check the 2% later?
+What will you track from day one, so you can check the €18,000 later?
 
 ## You
 
-> Policies sold per month, and revenue.
+> Cases sent per month, and money saved.
 
 ## Assistant
 
-Those are the results. But if 2% turns out to be 0.5%, they won't tell you where it broke. You need the steps before them.
+Those are the results. But if you save €5,000 instead of €18,000, they won't tell you why. You need the steps before them.
 
 - **Track from day one:**
-  - Price requested, with pet id and clinic (B4)
-  - Price shown, and how long it took
-  - Policy signed, premium, new or existing customer (C3), source code (C2)
-- **What the API can't report:** signed policies, money (B2), and which vet (B4). Your policy system must record the first two, and PetStore CRM must report vet activity. Otherwise nobody can measure "50 vets selling".
+  - Cases opened, and how many customers accepted the suggested vet
+  - Cases sent, on hold, and not sent, with the reason
+  - Luna's pet ID, order ID, and clinic, saved on your side
+  - Final cost and discount on each invoice (C3)
+- **What the API can't report:** the cost, the discount (B3), and which clinic treated the pet (B4). Your invoices must fill that gap.
 - **Alerts that matter most:**
-  - Zero price requests for an agreed time during clinic hours
-  - Errors on pet reads above an agreed limit
-  - The polling job stopping (D2)
-- **Targets:** 200 policies and €3,000 a month at 2%, if all are new customers (step 1). Share of new customers: **Target to agree**. Active vets at 3 months: 50 (your number).
+  - No cases sent for an agreed time during working hours
+  - Cases on hold above an agreed limit
+  - Invoices without the discount
+- **Targets:** 1,200 cases and €18,000 a month (step 1). Clinics at 3 months: 50 (your number).
 
 **Expanded:**
 
-- **Technical:** error rate, time to show a price, polling delay.
-- **Business:** signed policies divided by potential cases, share of new customers, revenue.
-- **Operational:** active vets, call center fallbacks.
+- **Technical:** error rate, time to create a case.
+- **Business:** share of customers who accept, average cost per case, discount really applied.
+- **Operational:** time an agent spends per case, compared with today's calls.
 
 Review daily in the first month, weekly in the first quarter, then monthly.
 
 **To confirm:**
 
-1. Who owns the dashboard on your side?
+1. Who checks the invoices today, and can they record the discount?
 
 **Your next action:** add these events to the requirements, so they're built in from the start.
 
@@ -488,58 +470,59 @@ Review daily in the first month, weekly in the first quarter, then monthly.
 
 Five questions a senior engineer would ask. Answer in a line each.
 
-1. How does our system find out a vet opened a new pet, and how fast?
-2. What does the vet see if the pet's species is empty?
-3. Why can't `POST /store/order` mean "policy signed"?
-4. How do we know a signed policy came from PetStore CRM and is a new customer?
+1. Why do we create the pet before the order?
+2. What happens to Luna's case if PetStore doesn't answer?
+3. If the order fails, why don't we start again from the beginning?
+4. How do we know that a vet applied the discount?
 5. What must PetStore CRM answer before engineering starts?
 
 ## You
 
-> 1. They send it to us right away. 2. An error. 3. It has no price and no owner. 4. We ask them for a monthly report. 5. Whether the API is real.
+> 1. Because the order needs the pet's ID. 2. We save it, alert the team, and the agent calls the vet. 3. We'd create Luna twice. 4. PetStore tells us in the order. 5. Whether the API is real.
 
 ## Assistant
 
-- **1. Wrong.** Nothing in this file lets them send anything. We keep asking with `findByStatus` (D2), and real time is unproven.
-- **2. Partly.** Not an error, an empty state, and that's a design decision. The proposal from step 7: ask the vet to pick a species first.
-- **3. Right.** Also, it means buying a pet, and it has no authentication (B3).
-- **4. Half right.** A monthly report is one option for C2. The new-customer check is yours (C3), not theirs.
-- **5. Right, B1 first.** But even a real API may still lack prices and vets (B2, B4). Ask about those in the same message.
+- **1. Right.** That's the heart of this integration.
+- **2. Right,** and the pet still gets treated.
+- **3. Right.** We keep her ID and retry only the order (C4).
+- **4. Wrong.** An order has no cost or discount (B3). For now, the invoice is the only proof (C3).
+- **5. Right, B1 first.** But a real API may still have no place for the treatment and the owner (B4), or no security on orders (B2). Ask in the same message.
 
-Now the 30-second version: explain this integration to the owner of the Q1 target, in your own words.
+Now the 30-second version: explain this integration to the owner of the savings target, in your own words.
 
 ## You
 
-> "We're integrating with PetStore CRM so vets can sell our insurance. It should bring €150k a month. We're waiting on some API answers."
+> "We're integrating with PetStore CRM so we can send cases to vets by API. We'll save €150k a month. We're waiting on some API answers."
 
 ## Assistant
 
 It's short, which is good. Three problems:
 
 - **€150k is the ceiling,** not the plan (step 1).
-- **"Waiting on some API answers" hides the real risk.** The file is a demo and can't do the core of the deal.
+- **"By API" means nothing to them.** Say what changes for the agent and the customer.
 - **There's no ask.** The listener doesn't know what you need from them.
 
 An improved version:
 
-> "PetStore CRM reaches 35% of vets, and we want those vets to offer our pet insurance inside it. At Sales' 2% rate, that's about 200 policies and €3,000 a month, before we exclude existing customers. The file they sent is a public demo, and it has no way to send a price or report a sale, so we can't start building yet. We either get their real API, or we start with a referral link to our own quote page. I need your decision on which first version we take."
+> "When a customer's pet needs treatment, we'll send the case to a vet who gives us a 5% discount. With the cases we expect, that's about €18,000 a month, not the €150,000 in the target. We can start now by phone, and the integration will save our agents the calls. Before we build it, PetStore has to send us their real API and tell us where the treatment and the owner's details go. I need you to agree on a realistic target."
 
 ### Questions for the partner
 
-1. Is `petstore.swagger.io` your production API? If not, please send your real API definition file, with its version, its date, and a test environment address. (B1)
-2. How can we send a price to the vet inside PetStore CRM? (B2)
-3. How will you tell us when an owner signs: an event we receive, a call we make, or a report? (B2, C2, D2)
-4. How can we identify the clinic and the vet behind each pet? (B4)
-5. How do we receive the owner's details linked to the pet, and with what consent and legal basis? (D3, D5)
-6. Which authentication should one system use to call yours, and do you need our IP addresses for an allowlist? (B3, D1)
-7. Can you document all error codes, including authentication failures, server errors, and timeouts? (D4)
-8. What are your rate limits, and do lists support paging or a "changed since" filter? (D2, D6)
-9. Is there a unique id for each animal, such as a microchip number? (D7)
-10. Do you accept only `https`, and how do you handle and retain passwords and personal data? (D5)
-11. Can you fix the copy-pasted descriptions and typos in the file? (documentation hygiene)
+1. Is `petstore.swagger.io` your real API? If not, please send your definition file, with its version, its date, and a test environment. (B1)
+2. How should our system authenticate, including to create orders? (B2, D3)
+3. Can you confirm in writing that a case is an order, and what each status means for a vet? (D6)
+4. Where do we send the treatment, the owner's details, and the clinic? (B4)
+5. How do you use and keep owner data, and is there a data processing agreement? (B5)
+6. How will you report the treatment cost and the discount? (B3)
+7. What does `POST /pet` return, and is an empty photo list accepted? (D1)
+8. Which order fields do you really need, and what happens without a `petId`? (D2)
+9. What happens if we send the same case twice? (D7)
+10. Can you document all errors and your rate limits? (D4, D5)
+11. Can you notify us when an order changes? (D6)
+12. Can you fix the typo and the order description in the file? (documentation hygiene)
 
 **To confirm:**
 
-1. Which C1 option will you take to the target owner: A as a pilot, or B first while you wait?
+1. Who will tell the clinics that cases may start arriving by phone, and then through PetStore?
 
 **Your next action:** send the partner questions through Sales today, with question 1 first.
