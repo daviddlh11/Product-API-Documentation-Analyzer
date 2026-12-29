@@ -85,7 +85,7 @@ Generated on two public demo APIs, with fictional businesses:
 | Analyze | [FakeRESTApi report](examples/fakerestapi-analyze-report.md): a reading app that wants to **show** a partner's book catalog (FakeRESTApi.Web V1) |
 | Quick scan | [Petstore quick scan](examples/petstore-quick-scan.md): the same insurer case as the report, in about 400 words |
 
-The prompts for the reports and the quick scan are at the end of the analyzer file, under "Test prompts". The Coach conversation uses an earlier version of the PetStore story, based on revenue instead of savings. The method is the same.
+The prompts for the reports and the quick scan are at the end of the analyzer file, under "Test prompts". The Coach conversation starts with its own prompt.
 
 ## What it has been tested on
 
